@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galaxy FA - Serveur GTA RP</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --purple-dark: #1a0b2e;
+            --purple-mid: #3d1e6d;
+            --purple-light: #6b2fb5;
+            --purple-bright: #a445ed;
+            --pink: #e94bf2;
+            --cyan: #00f5ff;
+            --gold: #ffd700;
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: var(--purple-dark);
+            color: white;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            background: linear-gradient(135deg, 
+                var(--purple-dark) 0%, 
+                var(--purple-mid) 25%, 
+                var(--purple-light) 50%, 
+                var(--purple-bright) 75%, 
+                var(--pink) 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(233, 75, 242, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(107, 47, 181, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(164, 69, 237, 0.2) 0%, transparent 50%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        .stars {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        /* Main content */
+        .container {
+            position: relative;
+            z-index: 10;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem 0;
+            animation: slideDown 1s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--pink), var(--cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(233, 75, 242, 0.5);
+            letter-spacing: 2px;
+        }
+
+        nav {
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--pink), var(--cyan));
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--pink);
+            text-shadow: 0 0 20px var(--pink);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 8rem 0 4rem;
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .hero h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 6rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #fff, var(--pink), var(--purple-bright), var(--cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 80px rgba(233, 75, 242, 0.6);
+            animation: glow 3s ease-in-out infinite;
+            line-height: 1.2;
+        }
+
+        @keyframes glow {
+            0%, 100% { filter: drop-shadow(0 0 20px rgba(233, 75, 242, 0.8)); }
+            50% { filter: drop-shadow(0 0 40px rgba(0, 245, 255, 0.8)); }
+        }
+
+        .hero .subtitle {
+            font-size: 1.8rem;
+            font-weight: 500;
+            margin-bottom: 3rem;
+            color: rgba(255, 255, 255, 0.9);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            margin-top: 3rem;
+        }
+
+        .btn {
+            padding: 1.2rem 3rem;
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 2px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--pink), var(--purple-bright));
+            color: white;
+            box-shadow: 0 10px 40px rgba(233, 75, 242, 0.4);
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 50px rgba(233, 75, 242, 0.6);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid var(--cyan);
+            box-shadow: 0 0 20px rgba(0, 245, 255, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background: var(--cyan);
+            color: var(--purple-dark);
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 50px rgba(0, 245, 255, 0.5);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 6rem 0;
+            animation: fadeIn 2s ease-out;
+        }
+
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 4rem;
+            background: linear-gradient(135deg, var(--pink), var(--cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: uppercase;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2.5rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(233, 75, 242, 0.1), rgba(0, 245, 255, 0.1));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--pink);
+            box-shadow: 0 20px 60px rgba(233, 75, 242, 0.4);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .feature-card h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--pink);
+        }
+
+        .feature-card p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* Stats Section */
+        .stats {
+            padding: 4rem 0;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(20px);
+            margin: 4rem 0;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            text-align: center;
+        }
+
+        .stat-item h4 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--pink), var(--cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-item p {
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 6rem;
+        }
+
+        footer p {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 1rem;
+        }
+
+        /* ========================================
+           SECTION COMMENT REJOINDRE
+           Styles pour la section étapes de connexion
+        ======================================== */
+        .how-to-join {
+            padding: 6rem 0;
+            margin-top: 4rem;
+        }
+
+        /* Container des étapes */
+        .join-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Carte d'étape individuelle */
+        .join-step {
+            position: relative;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            padding: 2.5rem;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+        }
+
+        .join-step:hover {
+            transform: translateY(-15px);
+            border-color: var(--pink);
+            box-shadow: 0 25px 70px rgba(233, 75, 242, 0.4);
+        }
+
+        /* Numéro de l'étape */
+        .step-number {
+            position: absolute;
+            top: -20px;
+            right: 20px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 6rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--purple-bright), var(--pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            opacity: 0.15;
+            line-height: 1;
+        }
+
+        /* Contenu de l'étape */
+        .step-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Icône de l'étape */
+        .step-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            display: block;
+            filter: drop-shadow(0 0 20px var(--pink));
+        }
+
+        /* Titre de l'étape */
+        .step-content h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--pink), var(--cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Description de l'étape */
+        .step-content p {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Lien de l'étape */
+        .step-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--pink);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            padding: 0.5rem 0;
+        }
+
+        .step-link .arrow {
+            transition: transform 0.3s ease;
+            font-size: 1.5rem;
+        }
+
+        .step-link:hover {
+            color: var(--cyan);
+            text-shadow: 0 0 10px var(--cyan);
+        }
+
+        .step-link:hover .arrow {
+            transform: translateX(5px);
+        }
+
+        /* Info serveur (code de connexion) */
+        .server-info {
+            margin-top: 1rem;
+            padding: 1.2rem;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .server-info code {
+            font-family: 'Courier New', monospace;
+            color: var(--cyan);
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+        }
+
+        /* Label pour FiveM */
+        .info-label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: rgba(255, 255, 255, 0.5);
+            margin-bottom: 0.7rem;
+            font-weight: 600;
+        }
+
+        /* Lien FiveM  */
+        .fivem-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.7rem;
+            padding: 0.7rem 1.2rem;
+            background: linear-gradient(135deg, rgba(0, 245, 255, 0.1), rgba(164, 69, 237, 0.1));
+            border: 2px solid var(--cyan);
+            border-radius: 8px;
+            color: var(--cyan);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .fivem-link:hover {
+            background: var(--cyan);
+            color: var(--purple-dark);
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(0, 245, 255, 0.5);
+        }
+
+        .fivem-icon {
+            font-size: 1.3rem;
+        }
+
+        /* Tip box */
+        .server-tip {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            margin-top: 1rem;
+            padding: 0.8rem 1rem;
+            background: rgba(255, 215, 0, 0.05);
+            border-left: 3px solid var(--gold);
+            border-radius: 5px;
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* Free Access tip avec couleur vert */
+        .free-access-tip {
+            background: rgba(0, 255, 127, 0.05);
+            border-left-color: #00ff7f;
+        }
+
+        .tip-icon {
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        /* STYLES POUR L'ÉTAPE 3 */
+        
+        /* Étape 3  avec animation */
+        .join-step-special {
+            background: linear-gradient(135deg, rgba(164, 69, 237, 0.08), rgba(233, 75, 242, 0.05));
+            border: 2px solid var(--pink);
+        }
+
+        .join-step-special:hover {
+            border-color: var(--cyan);
+            box-shadow: 0 30px 80px rgba(0, 245, 255, 0.4);
+        }
+
+        /* Icône animée */
+        .step-icon-animated {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            display: block;
+            animation: sparkle 2s ease-in-out infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { 
+                transform: scale(1) rotate(0deg);
+                filter: drop-shadow(0 0 15px var(--pink));
+            }
+            50% { 
+                transform: scale(1.1) rotate(5deg);
+                filter: drop-shadow(0 0 25px var(--cyan));
+            }
+        }
+
+        /* Container de connexion rapide */
+        .quick-connect {
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Badge de connexion instantanée */
+        .connect-badge {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .badge-icon {
+            font-size: 2.5rem;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        .badge-text {
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+
+        .badge-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--pink), var(--cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .badge-subtitle {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.6);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Bouton de connexion unique */
+        .connect-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            width: 100%;
+            padding: 1.3rem 2rem;
+            background: linear-gradient(135deg, var(--pink), var(--purple-bright));
+            border: none;
+            border-radius: 12px;
+            color: white;
+            text-decoration: none;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 10px 30px rgba(233, 75, 242, 0.4);
+        }
+
+        .connect-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 245, 255, 0.5);
+            background: linear-gradient(135deg, var(--cyan), var(--purple-bright));
+        }
+
+        /* Effet sur le bouton */
+        .btn-shimmer {
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .connect-btn:hover .btn-shimmer {
+            left: 100%;
+        }
+
+        .btn-text {
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-arrow {
+            position: relative;
+            z-index: 1;
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .connect-btn:hover .btn-arrow {
+            transform: translateX(5px);
+        }
+
+        /* Glow  pour l'étape 3 */
+        .step-glow-special {
+            background: radial-gradient(circle, rgba(0, 245, 255, 0.3), rgba(233, 75, 242, 0.2), transparent 70%);
+        }
+
+        /* Effet glow au survol */
+        .step-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 150%;
+            height: 150%;
+            transform: translate(-50%, -50%);
+            background: radial-gradient(circle, rgba(233, 75, 242, 0.2), transparent 70%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            pointer-events: none;
+        }
+
+        .join-step:hover .step-glow {
+            opacity: 1;
+        }
+
+        /* Informations complémentaires */
+        .join-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+            max-width: 1000px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Carte d'info */
+        .info-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .info-card:hover {
+            border-color: var(--purple-bright);
+            transform: translateY(-3px);
+        }
+
+        .info-icon {
+            font-size: 2rem;
+            flex-shrink: 0;
+        }
+
+        .info-card p {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.8);
+            margin: 0;
+        }
+
+        .info-card strong {
+            color: var(--pink);
+            font-weight: 700;
+        }
+
+        /* 
+           SECTION HIÉRARCHIE
+           Styles pour l'affichage de l'équipe
+         */
+        .hierarchy {
+            padding: 6rem 0;
+            margin-top: 4rem;
+        }
+
+        /* Sous-titre de la section */
+        .hierarchy-subtitle {
+            text-align: center;
+            font-size: 1.4rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-top: -2rem;
+            margin-bottom: 4rem;
+            font-style: italic;
+        }
+
+        /* Grille contiens les différents rangs */
+        .hierarchy-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Container pour chaque rang */
+        .rank-section {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            padding: 2.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s ease;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        /* Animation d'entrée des sections */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Effet au survol des sections de rang */
+        .rank-section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 60px rgba(233, 75, 242, 0.3);
+        }
+
+        /* Badge affichant l'icône et le nom du rang */
+        .rank-badge {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 2px solid;
+        }
+
+        /* Titre du rang (Fondateur, Gérants) */
+        .rank-badge h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Icône emoji du rang dimension */
+        .rank-icon {
+            font-size: 2.5rem;
+            filter: drop-shadow(0 0 10px currentColor);
+        }
+
+        /*  STYLES FONDATEUR (OR) */
+        .founder-section {
+            border: 2px solid var(--gold);
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.05), rgba(255, 165, 0, 0.03));
+        }
+
+        .founder-badge {
+            border-bottom-color: var(--gold);
+            color: var(--gold);
+        }
+
+        .founder-card {
+            border-color: var(--gold) !important;
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(255, 165, 0, 0.05));
+        }
+
+        .founder-card .member-avatar {
+            background: linear-gradient(135deg, var(--gold), #ffa500);
+        }
+
+        .founder-card .member-glow {
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.3), transparent);
+        }
+
+        /* STYLES GÉRANTS (ROUGE) */
+        .gerant-section {
+            border: 2px solid #ff1744;
+        }
+
+        .gerant-badge {
+            border-bottom-color: #ff1744;
+            color: #ff1744;
+        }
+
+        .gerant-card {
+            border-color: #ff1744 !important;
+        }
+
+        .gerant-card .member-avatar {
+            background: linear-gradient(135deg, #ff1744, #d50000);
+        }
+
+        .gerant-card .member-glow {
+            background: radial-gradient(circle, rgba(255, 23, 68, 0.3), transparent);
+        }
+
+        /*  GRILLE DES MEMBRES  */
+        .members-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        /*  pour centrer un membre unique */
+        .members-list-center {
+            display: flex;
+            justify-content: center;
+        }
+
+        .members-list-center .member-card {
+            max-width: 400px;
+            width: 100%;
+        }
+
+        /* Wrapper pour les gérants pour gérer les deux lignes */
+        .gerants-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        /* Carte individuelle pour chaque membre */
+        .member-card {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            padding: 1.5rem;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        /* Effet au survol des cartes membres */
+        .member-card:hover {
+            transform: translateX(10px) scale(1.02);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Effet du survol */
+        .member-glow {
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+
+        .member-card:hover .member-glow {
+            opacity: 1;
+        }
+
+        /* Avatar circulaire avec initiale */
+        .member-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: white;
+            flex-shrink: 0;
+            box-shadow: 0 0 20px currentColor;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Informations du membre  */
+        .member-info {
+            flex: 1;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Nom du membre */
+        .member-info h4 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+            color: white;
+        }
+
+        /* Description du rôle */
+        .member-info p {
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.6);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* SECTION RECRUTEMENT  */
+        .join-team {
+            text-align: center;
+            margin-top: 5rem;
+            padding: 3rem;
+            background: linear-gradient(135deg, rgba(164, 69, 237, 0.1), rgba(233, 75, 242, 0.1));
+            border-radius: 25px;
+            border: 2px solid var(--pink);
+        }
+
+        /* Titre du recrutement */
+        .join-team h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--pink), var(--cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Description du recrutement */
+        .join-team p {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 2rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1.2rem;
+            }
+
+            nav {
+                display: none;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .members-list {
+                grid-template-columns: 1fr;
+            }
+
+            .rank-badge h3 {
+                font-size: 1.5rem;
+            }
+
+            .join-team h3 {
+                font-size: 1.8rem;
+            }
+
+            /* Responsive pour Comment Rejoindre */
+            .join-steps {
+                grid-template-columns: 1fr;
+            }
+
+            .step-number {
+                font-size: 4rem;
+                top: -10px;
+            }
+
+            .step-icon {
+                font-size: 2.5rem;
+            }
+
+            .step-content h3 {
+                font-size: 1.5rem;
+            }
+
+            .join-info {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animations on scroll */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation"></div>
+    
+    <!-- Stars -->
+    <div class="stars" id="stars"></div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo">GALAXY FA</div>
+            <nav>
+                <a href="#accueil">Accueil</a>
+                <a href="#features">Fonctionnalités</a>
+                <a href="https://discord.com/invite/galaxyfa" target="_blank">Discord</a>
+                <a href="https://galaxyfa.tebex.io/" target="_blank">Boutique</a>
+            </nav>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1>GALAXY FA</h1>
+            <p class="subtitle">Votre aventure RP commence ici</p>
+            <div class="cta-buttons">
+                <a href="https://galaxyfa.tebex.io/" target="_blank" class="btn btn-primary">Boutique</a>
+                <a href="https://discord.com/invite/galaxyfa" target="_blank" class="btn btn-secondary">Rejoindre Discord</a>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="stats">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h4>500+</h4>
+                    <p>Joueurs actifs</p>
+                </div>
+                <div class="stat-item">
+                    <h4>24/7</h4>
+                    <p>Serveur en ligne</p>
+                </div>
+                <div class="stat-item">
+                    <h4>50+</h4>
+                    <p>Jobs disponibles</p>
+                </div>
+                <div class="stat-item">
+                    <h4>100%</h4>
+                    <p>RP Sérieux</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features" id="features">
+            <h2 class="section-title">Pourquoi Galaxy FA ?</h2>
+            <div class="features-grid">
+                <div class="feature-card animate-on-scroll">
+                    <span class="feature-icon">🚗</span>
+                    <h3>Véhicules Exclusifs</h3>
+                    <p>Une collection massive de véhicules customisables avec des modifications réalistes et des performances optimisées.</p>
+                </div>
+
+                <div class="feature-card animate-on-scroll">
+                    <span class="feature-icon">🏢</span>
+                    <h3>Économie Semi-Réaliste</h3>
+                    <p>Système économique équilibré avec des entreprises, de l'immobilier et des opportunités d'investissement.</p>
+                </div>
+
+                <div class="feature-card animate-on-scroll">
+                    <span class="feature-icon">👮</span>
+                    <h3>Forces de l'Ordre</h3>
+                    <p>Police, EMS et autres services publics avec des scripts personnalisés pour une expérience immersive.</p>
+                </div>
+
+                <div class="feature-card animate-on-scroll">
+                    <span class="feature-icon">🎭</span>
+                    <h3>RP Sérieux</h3>
+                    <p>Communauté mature avec des règles strictes pour garantir une expérience roleplay de qualité supérieure.</p>
+                </div>
+
+                <div class="feature-card animate-on-scroll">
+                    <span class="feature-icon">🏆</span>
+                    <h3>Events Réguliers</h3>
+                    <p>Événements communautaires, courses illégales, braquages et activités spéciales chaque semaine.</p>
+                </div>
+
+                <div class="feature-card animate-on-scroll">
+                    <span class="feature-icon">⚙️</span>
+                    <h3>Optimisation</h3>
+                    <p>Serveur optimisé avec des performances stables et un temps de réponse minimal pour tous les joueurs.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 
+             SECTION COMMENT REJOINDRE
+             Instructions pour rejoindre le serveur
+         -->
+        <section class="how-to-join">
+            <h2 class="section-title">Comment nous rejoindre ?</h2>
+            
+            <div class="join-steps">
+                <!-- Étape 1 -->
+                <div class="join-step">
+                    <div class="step-number">01</div>
+                    <div class="step-content">
+                        <div class="step-icon">💬</div>
+                        <h3>Rejoins le Discord</h3>
+                        <p>Entre sur notre serveur Discord et consulte les règles dans le salon dédié</p>
+                        <a href="https://discord.com/invite/galaxyfa" target="_blank" class="step-link">
+                            Rejoindre Discord
+                            <span class="arrow">→</span>
+                        </a>
+                    </div>
+                    <div class="step-glow"></div>
+                </div>
+
+                <!-- Étape 2 -->
+                <div class="join-step">
+                    <div class="step-number">02</div>
+                    <div class="step-content">
+                        <div class="step-icon">📋</div>
+                        <h3>Lis le règlement</h3>
+                        <p>Prends connaissance de toutes les règles du serveur pour assurer une expérience RP optimale</p>
+                        <a href="https://glx.gitbook.io/reglement-galaxy-fa" target="_blank" class="step-link">
+                            Consulter le règlement
+                            <span class="arrow">→</span>
+                        </a>
+                    </div>
+                    <div class="step-glow"></div>
+                </div>
+
+                <!-- Étape 3 -->
+                <div class="join-step join-step-special">
+                    <div class="step-number">03</div>
+                    <div class="step-content">
+                        <div class="step-icon-animated">✨</div>
+                        <h3>Bienvenue dans la galaxie</h3>
+                        <p>Free Access activé : pas de barrière, pas d'attente. Ta place t'attend déjà parmi les étoiles</p>
+                        
+                        <div class="quick-connect">
+                            <div class="connect-badge">
+                                <span class="badge-icon">🌟</span>
+                                <div class="badge-text">
+                                    <span class="badge-title">Connexion instantanée</span>
+                                    <span class="badge-subtitle">Rejoins-nous maintenant</span>
+                                </div>
+                            </div>
+                            <a href="https://discord.com/invite/galaxyfa" target="_blank" class="connect-btn">
+                                <span class="btn-shimmer"></span>
+                                <span class="btn-text">Rejoindre Discord</span>
+                                <span class="btn-arrow">⚡</span>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="step-glow step-glow-special"></div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- 
+             SECTION HIÉRARCHIE
+             Section affichant l'équipe dirigeante du serveur
+             - 1 Fondateur ( or)
+             - 4 Gérants ( rouge)
+        -->
+        <section class="hierarchy" id="hierarchy">
+            <!-- Titre principal de la section -->
+            <h2 class="section-title">Notre Équipe</h2>
+            <p class="hierarchy-subtitle">L'Hiérarchie de Galaxy FA</p>
+            
+            <div class="hierarchy-grid">
+                <!-- ===== FONDATEUR ===== -->
+                <div class="rank-section founder-section">
+                    <!-- Badge avec icône et titre du rang -->
+                    <div class="rank-badge founder-badge">
+                        <span class="rank-icon">👑</span>
+                        <h3>Fondateur</h3>
+                    </div>
+                    <!-- Liste des membres de ce rang (centré) -->
+                    <div class="members-list members-list-center">
+                        <!-- Carte membre individuelle -->
+                        <div class="member-card founder-card">
+                            <!-- Avatar avec initiale -->
+                            <div class="member-avatar">F</div>
+                            <!-- Informations du membre -->
+                            <div class="member-info">
+                                <h4>MARIOS</h4>
+                                <p>Créateur du serveur</p>
+                            </div>
+                            <!-- Effet glow au survol -->
+                            <div class="member-glow"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== GÉRANTS ===== -->
+                <div class="rank-section gerant-section">
+                    <!-- Badge gérants -->
+                    <div class="rank-badge gerant-badge">
+                        <span class="rank-icon">⚡</span>
+                        <h3>Gérants</h3>
+                    </div>
+                    <!-- Liste des 4 gérants avec le 4ème centré -->
+                    <div class="gerants-wrapper">
+                        <!-- Première ligne : 3 gérants -->
+                        <div class="members-list">
+                            <!-- Gérant 1 -->
+                            <div class="member-card gerant-card">
+                                <div class="member-avatar">G1</div>
+                                <div class="member-info">
+                                    <h4>Xfodz</h4>
+                                    <p>Gestion générale</p>
+                                </div>
+                                <div class="member-glow"></div>
+                            </div>
+                            <!-- Gérant 2 -->
+                            <div class="member-card gerant-card">
+                                <div class="member-avatar">G2</div>
+                                <div class="member-info">
+                                    <h4>Alone</h4>
+                                    <p>Gestion générale</p>
+                                </div>
+                                <div class="member-glow"></div>
+                            </div>
+                            <!-- Gérant 3 -->
+                            <div class="member-card gerant-card">
+                                <div class="member-avatar">G3</div>
+                                <div class="member-info">
+                                    <h4>Aborace</h4>
+                                    <p>Gestion générale</p>
+                                </div>
+                                <div class="member-glow"></div>
+                            </div>
+                        </div>
+                        <!-- Deuxième ligne : Gérant 4 centré -->
+                        <div class="members-list members-list-center">
+                            <div class="member-card gerant-card">
+                                <div class="member-avatar">G4</div>
+                                <div class="member-info">
+                                    <h4>MIA</h4>
+                                    <p>Gestion générale</p>
+                                </div>
+                                <div class="member-glow"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Call-to-action pour rejoindre l'équipe -->
+            <div class="join-team">
+                <h3>Envie de rejoindre l'équipe ?</h3>
+                <p>Les recrutements sont ouverts, contactez-nous sur Discord</p>
+                <a href="https://discord.gg/QY3Fws5x" target="_blank" class="btn btn-primary">Postuler maintenant</a>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p>&copy; 2026 Galaxy FA - Tous droits réservés | Serveur GTA V Roleplay</p>
+        </footer>
+    </div>
+
+    <script>
+        // Generate stars
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 100; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 3 + 's';
+            starsContainer.appendChild(star);
+        }
+
+        // Animate on scroll
+        const observerOptions = {
+            threshold: 0.2,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
